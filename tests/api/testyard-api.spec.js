@@ -1,6 +1,6 @@
 
 const { test, expect } = require('@playwright/test');
-
+const sandboxId = process.env.TESTYARD_SANDBOX_ID;
 // Prueba para verificar que la API de TestYard esté funcionando.
 test('TY-API-01 - Health Check', async ({ request }) => {
 
@@ -26,7 +26,7 @@ test('TY-API-02 - List Users', async ({ request }) => {
     // Consultar la lista de usuarios.
     const response = await request.get('https://testyard.onrender.com/api/users', {
         headers: {
-            'X-Sandbox': 'uvap9wy2b'
+            'X-Sandbox': sandboxId
         }
     });
 
@@ -54,7 +54,7 @@ test('TY-API-03 - Get User by ID', async ({ request }) => {
     // Consultar el usuario con ID 1.
     const response = await request.get('https://testyard.onrender.com/api/users/1', {
         headers: {
-            'X-Sandbox': 'uvap9wy2b'
+            'X-Sandbox': sandboxId
         }
     });
 
@@ -85,7 +85,7 @@ test('TY-API-04 - Create User', async ({ request }) => {
     // Enviar una solicitud POST para crear el usuario.
     const response = await request.post('https://testyard.onrender.com/api/users', {
         headers: {
-            'X-Sandbox': 'uvap9wy2b',
+            'X-Sandbox': sandboxId,
             'Content-Type': 'application/json'
         },
         data: {
@@ -120,7 +120,7 @@ test('TY-API-05 - Login', async ({ request }) => {
     // Enviar las credenciales de la cuenta de demostración.
     const response = await request.post('https://testyard.onrender.com/api/auth/login', {
         headers: {
-            'X-Sandbox': 'uvap9wy2b',
+            'X-Sandbox': sandboxId,
             'Content-Type': 'application/json'
         },
         data: {

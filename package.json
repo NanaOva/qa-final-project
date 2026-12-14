@@ -7,7 +7,7 @@
     "test": "npx playwright test",
     "test:api": "npx playwright test tests/api",
     "test:ui": "npx playwright test tests/ui",
-    "test:newman": "newman run postman/collections/api-tests.postman_collection.json -e postman/environments/testing.postman_environment.json",
+    "test:newman": "newman run postman/collections/api-tests.postman_collection.json -e postman/environments/testing.postman_environment.json --env-var \"sandbox_id=$TESTYARD_SANDBOX_ID\"",
     "report": "npx playwright show-report"
   },
   "keywords": [

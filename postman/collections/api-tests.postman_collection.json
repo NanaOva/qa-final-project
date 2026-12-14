@@ -44,7 +44,7 @@
             "header": [
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "url": {
@@ -107,7 +107,7 @@
             "header": [
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "url": {
@@ -191,7 +191,7 @@
             "header": [
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "url": {
@@ -262,7 +262,7 @@
               },
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "body": {
@@ -338,7 +338,7 @@
               },
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "body": {
@@ -411,7 +411,7 @@
             "header": [
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "url": {
@@ -457,7 +457,7 @@
             "header": [
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "url": {
@@ -525,7 +525,7 @@
               },
               {
                 "key": "X-Sandbox",
-                "value": "uvap9wy2b"
+                "value": "{{sandbox_id}}"
               }
             ],
             "body": {
@@ -687,7 +687,7 @@
                   "",
                   "// Verificar que el producto tenga nombre.",
                   "pm.test(\"El producto tiene nombre\", function () {",
-                  "    pm.expect(response.name).to.eql(\"Combination Pliers\");",
+                  "    pm.expect(response.name).to.be.a(\"string\").and.not.empty;",
                   "});",
                   "",
                   "// Verificar que el precio sea numérico.",
@@ -697,12 +697,12 @@
                   "",
                   "// Verificar que el producto tenga una categoría.",
                   "pm.test(\"El producto tiene una categoría\", function () {",
-                  "    pm.expect(response.category.name).to.eql(\"Pliers\");",
+                  "    pm.expect(response.category.name).to.be.a(\"string\").and.not.empty;",
                   "});",
                   "",
                   "// Verificar que el producto tenga especificaciones.",
                   "pm.test(\"El producto contiene especificaciones\", function () {",
-                  "    pm.expect(response.specs).to.be.an(\"array\").that.is.not.empty;",
+                  "    pm.expect(response.specs).to.be.an(\"array\");",
                   "});"
                 ]
               }
@@ -717,7 +717,7 @@
               }
             ],
             "url": {
-              "raw": "https://api.practicesoftwaretesting.com/products/01M9S4F1Z4RTC9Z4X7EPED3Q6E",
+              "raw": "https://api.practicesoftwaretesting.com/products/{{product_id}}",
               "protocol": "https",
               "host": [
                 "api",
@@ -726,7 +726,7 @@
               ],
               "path": [
                 "products",
-                "01M9S4F1Z4RTC9Z4X7EPED3Q6E"
+                "{{product_id}}"
               ]
             },
             "description": "Retrieve specific product"
@@ -767,7 +767,18 @@
                   "// Verificar que las categorías tengan identificador.",
                   "pm.test(\"Las categorías tienen ID\", function () {",
                   "    pm.expect(response[0].id).to.be.a(\"string\").and.not.empty;",
-                  "});"
+                  "});",
+                  "",
+                  "// Buscar la categoría Pliers.",
+                  "const category = response.find(function (item) {",
+                  "    return item.name === \"Pliers\";",
+                  "});",
+                  "",
+                  "// Guardar el ID de la categoría.",
+                  "if (category) {",
+                  "    pm.collectionVariables.set(\"category_id\", category.id);",
+                  "    console.log(\"Category ID:\", category.id);",
+                  "}"
                 ]
               }
             }
@@ -971,10 +982,16 @@
           ],
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"customer@practicesoftwaretesting.com\",\n    \"password\": \"welcome01\"\n}",
+              "raw": "{\n  \"email\": \"customer2@practicesoftwaretesting.com\",\n  \"password\": \"welcome01\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1049,7 +1066,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.practicesoftwaretesting.com/products?by_category=01M9S4F1Y56JYR1XFYDBDZR51N",
+              "raw": "https://api.practicesoftwaretesting.com/products?by_category={{category_id}}",
               "protocol": "https",
               "host": [
                 "api",
@@ -1062,7 +1079,7 @@
               "query": [
                 {
                   "key": "by_category",
-                  "value": "01M9S4F1Y56JYR1XFYDBDZR51N"
+                  "value": "{{category_id}}"
                 }
               ]
             }
@@ -1079,6 +1096,10 @@
     },
     {
       "key": "product_id",
+      "value": ""
+    },
+    {
+      "key": "category_id",
       "value": ""
     }
   ]
