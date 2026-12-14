@@ -29,8 +29,11 @@ jobs:
       - name: Run Newman API tests
         run: npm run test:newman
 
-      - name: Run Playwright tests
-        run: npx playwright test
+      - name: Run Playwright API tests
+        run: npm run test:api
+
+      - name: Run Playwright UI tests
+        run: npm run test:ui
 
       - name: Upload test reports
         if: always()
