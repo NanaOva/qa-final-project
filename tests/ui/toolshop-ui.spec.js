@@ -21,7 +21,7 @@ test('TS-UI-02 - Verify Product Search', async ({ page }) => {
   await page.goto('https://practicesoftwaretesting.com/');
 
   // Localizar el campo de búsqueda.
-  const search = page.getByRole('textbox', { name: /search/i });
+  const search = page.locator('[data-test="search-query"]');
 
   // Verificar que el buscador esté visible.
   await expect(search).toBeVisible();
@@ -40,7 +40,7 @@ test('TS-UI-03 - Verify Product Search Results', async ({ page }) => {
   await page.goto('https://practicesoftwaretesting.com/');
 
   // Localizar el buscador.
-  const search = page.getByRole('textbox', { name: /search/i });
+  const search = page.locator('[data-test="search-query"]');
 
   // Escribir el término de búsqueda.
   await search.fill('pliers');
@@ -59,7 +59,7 @@ test('TS-UI-04 - Verify Product Details', async ({ page }) => {
   await page.goto('https://practicesoftwaretesting.com/');
 
   // Buscar un producto.
-  const search = page.getByRole('textbox', { name: /search/i });
+  const search = page.locator('[data-test="search-query"]');
   await search.fill('pliers');
   await search.press('Enter');
 
@@ -79,7 +79,7 @@ test('TS-UI-05 - Verify Product Price', async ({ page }) => {
   await page.goto('https://practicesoftwaretesting.com/');
 
   // Buscar el producto.
-  const search = page.getByRole('textbox', { name: /search/i });
+  const search = page.locator('[data-test="search-query"]');
   await search.fill('pliers');
   await search.press('Enter');
 
