@@ -717,7 +717,7 @@
               }
             ],
             "url": {
-              "raw": "https://api.practicesoftwaretesting.com/products/01M9S1181MAKFZKQ5T4560PFWT",
+              "raw": "https://api.practicesoftwaretesting.com/products/01M9S4F1Z4RTC9Z4X7EPED3Q6E",
               "protocol": "https",
               "host": [
                 "api",
@@ -726,7 +726,7 @@
               ],
               "path": [
                 "products",
-                "01M9S1181MAKFZKQ5T4560PFWT"
+                "01M9S4F1Z4RTC9Z4X7EPED3Q6E"
               ]
             },
             "description": "Retrieve specific product"
@@ -1049,7 +1049,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.practicesoftwaretesting.com/products?by_category=01M9S117ZBBS38XWN09NWZG9KK",
+              "raw": "https://api.practicesoftwaretesting.com/products?by_category=01M9S4F1Y56JYR1XFYDBDZR51N",
               "protocol": "https",
               "host": [
                 "api",
@@ -1062,7 +1062,7 @@
               "query": [
                 {
                   "key": "by_category",
-                  "value": "01M9S117ZBBS38XWN09NWZG9KK"
+                  "value": "01M9S4F1Y56JYR1XFYDBDZR51N"
                 }
               ]
             }
