@@ -1,91 +1,61 @@
-// Importamos las herramientas de Playwright.
 const { test, expect } = require('@playwright/test');
+const { ToolshopHomePage } = require('../../pages/ToolshopHomePage');
+const { ToolshopLoginPage } = require('../../pages/ToolshopLoginPage');
 
-// TS-UI-01: Verificar que la página principal abra correctamente.
+// TS-UI-01: Abrir la página principal.
 test('TS-UI-01 - Open Home Page', async ({ page }) => {
+  const home = new ToolshopHomePage(page);
 
-  // Abrir la página principal de Toolshop.
-  await page.goto('https://practicesoftwaretesting.com/');
+  await home.open();
 
-  // Verificar que la URL corresponda a Toolshop.
   await expect(page).toHaveURL(/practicesoftwaretesting\.com/);
-
-  // Verificar que el contenido de la página esté visible.
   await expect(page.locator('body')).toBeVisible();
 });
 
-// TS-UI-02: Verificar que el buscador de productos funcione.
-test('TS-UI-02 - Verify Product Search', async ({ page }) => {
+// TS-UI-02: Buscar un producto.
+test('TS-UI-02 - Search Product', async ({ page }) => {
+  const home = new ToolshopHomePage(page);
 
-  // Abrir la página principal.
-  await page.goto('https://practicesoftwaretesting.com/');
+  await home.open();
+  await home.searchProduct('pliers');
 
-  // Localizar el campo de búsqueda.
-  const search = page.locator('[data-test="search-query"]');
-
-  // Verificar que el buscador esté visible.
-  await expect(search).toBeVisible();
-
-  // Escribir el nombre de un producto.
-  await search.fill('pliers');
-
-  // Verificar que el texto se haya ingresado.
-  await expect(search).toHaveValue('pliers');
-});
-
-// TS-UI-03: Verificar los resultados de búsqueda de productos.
-test('TS-UI-03 - Verify Product Search Results', async ({ page }) => {
-
-  // Abrir la página principal.
-  await page.goto('https://practicesoftwaretesting.com/');
-
-  // Localizar el buscador.
-  const search = page.locator('[data-test="search-query"]');
-
-  // Escribir el término de búsqueda.
-  await search.fill('pliers');
-
-  // Ejecutar la búsqueda.
-  await search.press('Enter');
-
-  // Verificar que aparezca al menos un producto.
   await expect(page.getByText('Combination Pliers')).toBeVisible();
 });
 
-// TS-UI-04: Verificar que se puedan consultar los detalles de un producto.
-test('TS-UI-04 - Verify Product Details', async ({ page }) => {
+// TS-UI-03: Filtrar productos por categoría.
+test('TS-UI-03 - Filter Products by Category', async ({ page }) => {
+  const home = new ToolshopHomePage(page);
 
-  // Abrir la página principal.
-  await page.goto('https://practicesoftwaretesting.com/');
+  await home.open();
+  await home.filterByCategory();
 
-  // Buscar un producto.
-  const search = page.locator('[data-test="search-query"]');
-  await search.fill('pliers');
-  await search.press('Enter');
-
-  // Seleccionar el producto Combination Pliers.
-  await page.getByText('Combination Pliers').click();
-
-  // Verificar que se muestre el nombre del producto.
-  await expect(
-    page.getByRole('heading', { name: 'Combination Pliers' })
-  ).toBeVisible();
+  await expect(home.handToolsCheckbox).toBeChecked();
 });
 
-// TS-UI-05: Verificar que se muestre el precio del producto.
-test('TS-UI-05 - Verify Product Price', async ({ page }) => {
+// TS-UI-04: Iniciar sesión con credenciales válidas.
+test('TS-UI-04 - Login with Valid Credentials', async ({ page }) => {
+  const login = new ToolshopLoginPage(page);
 
-  // Abrir la página principal.
-  await page.goto('https://practicesoftwaretesting.com/');
+  await login.open();
+  await login.login(
+    'customer@practicesoftwaretesting.com',
+    'welcome01'
+  );
 
-  // Buscar el producto.
-  const search = page.locator('[data-test="search-query"]');
-  await search.fill('pliers');
-  await search.press('Enter');
+  await expect(page).toHaveURL(/account/);
+});
 
-  // Abrir Combination Pliers.
-  await page.getByText('Combination Pliers').click();
+// TS-UI-05: Intentar iniciar sesión con credenciales incorrectas.
+test('TS-UI-05 - Login with Invalid Credentials', async ({ page }) => {
+  const login = new ToolshopLoginPage(page);
 
-  // Verificar que el precio del producto esté visible.
-  await expect(page.locator('[data-test="unit-price"]')).toBeVisible();
+  await login.open();
+  await login.login(
+    'customer@practicesoftwaretesting.com',
+    'WrongPassword123!'
+  );
+
+  await expect(
+    page.getByText(/invalid|incorrect|wrong|failed/i).first()
+  ).toBeVisible();
 });
