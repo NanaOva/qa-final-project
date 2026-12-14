@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Variables y configuraciones privadas
+.env
+.env.*
+
+# Reportes y resultados temporales de Playwright
+playwright-report/
+test-results/
+reports/test-results/
+
+# Archivos del sistema
+.DS_Store
+
+# Archivos temporales
+*.log

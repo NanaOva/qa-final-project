@@ -1,0 +1,27 @@
+{
+  "name": "qa-final-project",
+  "version": "1.0.0",
+  "description": "Framework de automatización de pruebas QA",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:api": "npx playwright test tests/api",
+    "test:ui": "npx playwright test tests/ui",
+    "test:newman": "newman run postman/collections/api-tests.postman_collection.json -e postman/environments/testing.postman_environment.json",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [
+    "qa",
+    "automation",
+    "playwright",
+    "newman"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

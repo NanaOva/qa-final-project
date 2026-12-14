@@ -1,0 +1,1085 @@
+{
+  "info": {
+    "_postman_id": "b8aa1d92-7f34-4352-9bc0-782b7d2d09e2",
+    "name": "QA Automation API Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57139524",
+    "_collection_link": "https://go.postman.co/collection/57139524-b8aa1d92-7f34-4352-9bc0-782b7d2d09e2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "TestYard API",
+      "item": [
+        {
+          "name": "TY-API-01 - Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la API responda con código 200.",
+                  "pm.test(\"La API responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Convertir la respuesta JSON en un objeto.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta indique éxito.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar que el servicio esté funcionando.",
+                  "pm.test(\"El estado del servicio es ok\", function () {",
+                  "    pm.expect(response.data.status).to.eql(\"ok\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "url": {
+              "raw": "https://testyard.onrender.com/api/health",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-02 - List Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con código 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta sea exitosa.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar que se devuelva una lista de usuarios.",
+                  "pm.test(\"Se devuelve una lista de usuarios\", function () {",
+                  "    pm.expect(response.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Verificar que se reciban usuarios.",
+                  "pm.test(\"La lista contiene usuarios\", function () {",
+                  "    pm.expect(response.data.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "// Verificar que la paginación esté presente.",
+                  "pm.test(\"La respuesta incluye información de paginación\", function () {",
+                  "    pm.expect(response).to.have.property(\"total_pages\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "url": {
+              "raw": "https://testyard.onrender.com/api/users/",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "users",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "string",
+                  "description": "page number",
+                  "disabled": true
+                },
+                {
+                  "key": "per_page",
+                  "value": "string",
+                  "description": "1-50, default 5",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "string",
+                  "description": "search text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-03 – Get User by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con código 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta sea exitosa.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar que se encuentre el usuario con ID 1.",
+                  "pm.test(\"El usuario tiene ID 1\", function () {",
+                  "    pm.expect(response.data.id).to.eql(1);",
+                  "});",
+                  "",
+                  "// Verificar que el usuario tenga un nombre.",
+                  "pm.test(\"El usuario tiene un nombre\", function () {",
+                  "    pm.expect(response.data.name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar que el usuario tenga un puesto.",
+                  "pm.test(\"El usuario tiene un puesto\", function () {",
+                  "    pm.expect(response.data.job).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "url": {
+              "raw": "https://testyard.onrender.com/api/users/1",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-04 – Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la respuesta tenga código 201.",
+                  "pm.test(\"El usuario se creó con estado 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la operación fue exitosa.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar que se haya creado un ID.",
+                  "pm.test(\"El usuario tiene un ID asignado\", function () {",
+                  "    pm.expect(response.data.id).to.exist;",
+                  "});",
+                  "",
+                  "// Verificar el nombre del usuario creado.",
+                  "pm.test(\"El nombre del usuario es correcto\", function () {",
+                  "    pm.expect(response.data.name).to.eql(\"Laura QA\");",
+                  "});",
+                  "",
+                  "// Verificar el puesto del usuario.",
+                  "pm.test(\"El puesto del usuario es correcto\", function () {",
+                  "    pm.expect(response.data.job).to.eql(\"Software Tester\");",
+                  "});",
+                  "",
+                  "// Guardar automáticamente el ID del usuario creado.",
+                  "pm.collectionVariables.set(\"createdUserId\", response.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Laura QA\",\n    \"job\": \"Software Tester\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://testyard.onrender.com/api/users",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-05 – Update User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la respuesta tenga código 200.",
+                  "pm.test(\"El usuario se actualizó con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la operación fue exitosa.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar el nombre actualizado.",
+                  "pm.test(\"El nombre del usuario fue actualizado\", function () {",
+                  "    pm.expect(response.data.name).to.eql(\"Laura QA Actualizada\");",
+                  "});",
+                  "",
+                  "// Verificar el puesto actualizado.",
+                  "pm.test(\"El puesto del usuario fue actualizado\", function () {",
+                  "    pm.expect(response.data.job).to.eql(\"QA Automation Tester\");",
+                  "});",
+                  "",
+                  "// Verificar que exista la fecha de actualización.",
+                  "pm.test(\"La respuesta incluye updatedAt\", function () {",
+                  "    pm.expect(response.data.updatedAt).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Laura QA Actualizada\",\n    \"job\": \"QA Automation Tester\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://testyard.onrender.com/api/users/{{createdUserId}}",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{createdUserId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-06 – Verify Updated User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la respuesta tenga código 200.",
+                  "pm.test(\"La consulta responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la consulta fue exitosa.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar el nombre actualizado.",
+                  "pm.test(\"El nombre actualizado se mantiene\", function () {",
+                  "    pm.expect(response.data.name).to.eql(\"Laura QA Actualizada\");",
+                  "});",
+                  "",
+                  "// Verificar el puesto actualizado.",
+                  "pm.test(\"El puesto actualizado se mantiene\", function () {",
+                  "    pm.expect(response.data.job).to.eql(\"QA Automation Tester\");",
+                  "});",
+                  "",
+                  "// Verificar que el usuario tenga ID 13.",
+                  "pm.expect(response.data.id).to.eql(",
+                  "    Number(pm.collectionVariables.get(\"createdUserId\"))",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "url": {
+              "raw": "https://testyard.onrender.com/api/users/{{createdUserId}}",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{createdUserId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-07 – Delete User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la eliminación responda con código 204.",
+                  "pm.test(\"El usuario se eliminó con estado 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "// Verificar que la respuesta no tenga contenido.",
+                  "pm.test(\"La respuesta no contiene información\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "url": {
+              "raw": "https://testyard.onrender.com/api/users/{{createdUserId}}",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{createdUserId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-API-08 – Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que el inicio de sesión responda con código 200.",
+                  "pm.test(\"El login responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que el inicio de sesión fue exitoso.",
+                  "pm.test(\"La respuesta indica success true\", function () {",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "// Verificar el correo de la cuenta demo.",
+                  "pm.test(\"El correo corresponde al usuario demo\", function () {",
+                  "    pm.expect(response.data.email).to.eql(\"practice@testyard.dev\");",
+                  "});",
+                  "",
+                  "// Verificar que se haya generado un token.",
+                  "pm.test(\"Se generó un token de autenticación\", function () {",
+                  "    pm.expect(response.data.token).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar el tiempo de expiración del token.",
+                  "pm.test(\"El token tiene un tiempo de expiración\", function () {",
+                  "    pm.expect(response.data.expiresInSeconds).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Sandbox",
+                "value": "uvap9wy2b"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"practice@testyard.dev\",\n    \"password\": \"SecretPass1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://testyard.onrender.com/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "testyard",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Toolshop API",
+      "item": [
+        {
+          "name": "TS-API-01 - List Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Convertir la respuesta JSON en un objeto.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta incluya una lista de productos.",
+                  "pm.test(\"La respuesta contiene una lista de productos\", function () {",
+                  "    pm.expect(response.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Verificar que la lista no esté vacía.",
+                  "pm.test(\"La lista contiene productos\", function () {",
+                  "    pm.expect(response.data.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "// Verificar que cada producto tenga un nombre.",
+                  "pm.test(\"Los productos tienen nombre\", function () {",
+                  "    pm.expect(response.data[0].name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar que cada producto tenga un precio numérico.",
+                  "pm.test(\"Los productos tienen precio\", function () {",
+                  "    pm.expect(response.data[0].price).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// Guardar automáticamente el ID del primer producto disponible.",
+                  "const responseData = pm.response.json();",
+                  "pm.collectionVariables.set(\"product_id\", responseData.data[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "by_brand",
+                  "value": "string",
+                  "description": "Id of brand",
+                  "disabled": true
+                },
+                {
+                  "key": "by_category",
+                  "value": "string",
+                  "description": "Id of category",
+                  "disabled": true
+                },
+                {
+                  "key": "is_rental",
+                  "value": "string",
+                  "description": "Indication if we like to retrieve rentals products",
+                  "disabled": true
+                },
+                {
+                  "key": "between",
+                  "value": "string",
+                  "description": "Can be used to define a price range, like: price,10,30",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "string",
+                  "description": "Can be used to sort based on specific column value, like: name,asc OR name,desc OR price,asc OR price,desc",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "2002",
+                  "description": "pagenumber",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retrieve all products"
+          },
+          "response": []
+        },
+        {
+          "name": "TS-API-02 - Get Product by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que el producto tenga el ID esperado.",
+                  "pm.test(\"El ID del producto es correcto\", function () {",
+                  "    pm.expect(response.id).to.eql(pm.collectionVariables.get(\"product_id\"));",
+                  "});",
+                  "",
+                  "// Verificar que el producto tenga nombre.",
+                  "pm.test(\"El producto tiene nombre\", function () {",
+                  "    pm.expect(response.name).to.eql(\"Combination Pliers\");",
+                  "});",
+                  "",
+                  "// Verificar que el precio sea numérico.",
+                  "pm.test(\"El producto tiene un precio numérico\", function () {",
+                  "    pm.expect(response.price).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// Verificar que el producto tenga una categoría.",
+                  "pm.test(\"El producto tiene una categoría\", function () {",
+                  "    pm.expect(response.category.name).to.eql(\"Pliers\");",
+                  "});",
+                  "",
+                  "// Verificar que el producto tenga especificaciones.",
+                  "pm.test(\"El producto contiene especificaciones\", function () {",
+                  "    pm.expect(response.specs).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products/01M9S1181MAKFZKQ5T4560PFWT",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products",
+                "01M9S1181MAKFZKQ5T4560PFWT"
+              ]
+            },
+            "description": "Retrieve specific product"
+          },
+          "response": []
+        },
+        {
+          "name": "TS-API-03 - Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta sea una lista.",
+                  "pm.test(\"La respuesta contiene una lista de categorías\", function () {",
+                  "    pm.expect(response).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Verificar que la lista no esté vacía.",
+                  "pm.test(\"La lista contiene categorías\", function () {",
+                  "    pm.expect(response.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "// Verificar que la primera categoría tenga nombre.",
+                  "pm.test(\"Las categorías tienen nombre\", function () {",
+                  "    pm.expect(response[0].name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar que las categorías tengan identificador.",
+                  "pm.test(\"Las categorías tienen ID\", function () {",
+                  "    pm.expect(response[0].id).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/categories",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Retrieve all categories"
+          },
+          "response": []
+        },
+        {
+          "name": "TS-API-04 - Brands",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta sea una lista.",
+                  "pm.test(\"La respuesta contiene una lista de marcas\", function () {",
+                  "    pm.expect(response).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Verificar que la lista no esté vacía.",
+                  "pm.test(\"La lista contiene marcas\", function () {",
+                  "    pm.expect(response.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "// Verificar que las marcas tengan nombre.",
+                  "pm.test(\"Las marcas tienen nombre\", function () {",
+                  "    pm.expect(response[0].name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar que las marcas tengan identificador.",
+                  "pm.test(\"Las marcas tienen ID\", function () {",
+                  "    pm.expect(response[0].id).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/brands",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "brands"
+              ]
+            },
+            "description": "Retrieve all brands"
+          },
+          "response": []
+        },
+        {
+          "name": "TS-API-05 - Search Products.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta contenga una lista.",
+                  "pm.test(\"La respuesta contiene una lista de productos\", function () {",
+                  "    pm.expect(response.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Verificar que se encontraron productos.",
+                  "pm.test(\"La búsqueda devuelve resultados\", function () {",
+                  "    pm.expect(response.data.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "// Verificar que se encontraron cuatro productos.",
+                  "pm.test(\"La búsqueda devuelve cuatro productos\", function () {",
+                  "    pm.expect(response.total).to.eql(4);",
+                  "});",
+                  "",
+                  "// Verificar que los productos tengan nombre.",
+                  "pm.test(\"Los productos tienen nombre\", function () {",
+                  "    pm.expect(response.data[0].name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar que los productos tengan precio.",
+                  "pm.test(\"Los productos tienen precio\", function () {",
+                  "    pm.expect(response.data[0].price).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products/search?q=pliers",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "pliers"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-API-06 - Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que exista un token de acceso.",
+                  "pm.test(\"La respuesta contiene un token\", function () {",
+                  "    pm.expect(response.access_token).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar el tipo de token.",
+                  "pm.test(\"El tipo de token es bearer\", function () {",
+                  "    pm.expect(response.token_type).to.eql(\"bearer\");",
+                  "});",
+                  "",
+                  "// Verificar que el tiempo de expiración sea numérico.",
+                  "pm.test(\"El tiempo de expiración es numérico\", function () {",
+                  "    pm.expect(response.expires_in).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// Verificar que el token tenga una duración válida.",
+                  "pm.test(\"El token tiene una duración mayor a cero\", function () {",
+                  "    pm.expect(response.expires_in).to.be.above(0);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"customer@practicesoftwaretesting.com\",\n    \"password\": \"welcome01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/users/login",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-API-07 - Get Product by Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Verificar que la solicitud responda con estado 200.",
+                  "pm.test(\"La solicitud responde con estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Obtener la respuesta JSON.",
+                  "const response = pm.response.json();",
+                  "",
+                  "// Verificar que la respuesta contenga una lista de productos.",
+                  "pm.test(\"La respuesta contiene una lista de productos\", function () {",
+                  "    pm.expect(response.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Verificar que la lista no esté vacía.",
+                  "pm.test(\"La categoría contiene productos\", function () {",
+                  "    pm.expect(response.data.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "// Verificar que todos los productos pertenezcan a Pliers.",
+                  "pm.test(\"Todos los productos pertenecen a la categoría Pliers\", function () {",
+                  "    response.data.forEach(function (product) {",
+                  "        pm.expect(product.category.name).to.eql(\"Pliers\");",
+                  "    });",
+                  "});",
+                  "",
+                  "// Verificar que los productos tengan nombre.",
+                  "pm.test(\"Los productos tienen nombre\", function () {",
+                  "    pm.expect(response.data[0].name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Verificar que los productos tengan precio numérico.",
+                  "pm.test(\"Los productos tienen precio\", function () {",
+                  "    pm.expect(response.data[0].price).to.be.a(\"number\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products?by_category=01M9S117ZBBS38XWN09NWZG9KK",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "by_category",
+                  "value": "01M9S117ZBBS38XWN09NWZG9KK"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "createdUserId",
+      "value": ""
+    },
+    {
+      "key": "product_id",
+      "value": ""
+    }
+  ]
+}
